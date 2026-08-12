@@ -102,10 +102,10 @@ console.log(summary.filesWritten, summary.outputPath);
 Then import hooks in your React components:
 
 ```tsx
-import { useGetPatientIdVitals } from "./generated/queries/patient/:id/vitals/useGetPatientIdVitals";
+import { useGetPatientByIdVitals } from "./generated/queries/patient/:id/vitals/useGetPatientByIdVitals";
 
 function PatientVitals({ patientId }: { patientId: string }) {
-  const { data, isLoading } = useGetPatientIdVitals({ id: patientId });
+  const { data, isLoading } = useGetPatientByIdVitals({ id: patientId });
 
   if (isLoading) return null;
   return <span>{data?.heartRate}</span>;
@@ -116,7 +116,7 @@ function PatientVitals({ patientId }: { patientId: string }) {
 
 ### Directory layout
 
-REST paths are reflected as folders. OpenAPI path parameters (`{id}`) become `:id` directories. Each endpoint gets a hook file named `use{Method}{PathSegments}.ts`.
+REST paths are reflected as folders. OpenAPI path parameters (`{id}`) become `:id` directories. Each endpoint gets a hook file named `use{Method}{PathSegments}.ts`, with `By{Param}` inserted before each dynamic path segment.
 
 **Example:** `GET /patient/{id}/vitals` and `POST /patient/{id}/vitals`
 
@@ -127,8 +127,8 @@ src/generated/queries/
 └── patient/
     └── :id/
         └── vitals/
-            ├── useGetPatientIdVitals.ts
-            └── usePostPatientIdVitals.ts
+            ├── useGetPatientByIdVitals.ts
+            └── usePostPatientByIdVitals.ts
 ```
 
 ### Shared modules
@@ -143,8 +143,8 @@ src/generated/queries/
 **GET** — `useQuery` with typed path params, optional query params, and response type:
 
 ```ts
-export function useGetPatientIdVitals(
-  pathParams: useGetPatientIdVitalsPathParams,
+export function useGetPatientByIdVitals(
+  pathParams: useGetPatientByIdVitalsPathParams,
   options?: Omit<UseQueryOptions<Vitals, Error>, "queryKey" | "queryFn">,
 ) {
   return useQuery({ /* ... */ });
@@ -154,8 +154,8 @@ export function useGetPatientIdVitals(
 **POST / PUT / PATCH / DELETE** — `useMutation` with typed variables (path params + request body):
 
 ```ts
-export function usePostPatientIdVitals(
-  options?: UseMutationOptions<Vitals, Error, usePostPatientIdVitalsVariables>,
+export function usePostPatientByIdVitals(
+  options?: UseMutationOptions<Vitals, Error, usePostPatientByIdVitalsVariables>,
 ) {
   return useMutation({ /* ... */ });
 }
@@ -175,9 +175,10 @@ Every file starts with an auto-generated banner:
 
 | HTTP method | Path | Hook name |
 | --- | --- | --- |
-| `GET` | `/patient/{id}/vitals` | `useGetPatientIdVitals` |
-| `POST` | `/patient/{id}/vitals` | `usePostPatientIdVitals` |
-| `DELETE` | `/patient/{id}/vitals` | `useDeletePatientIdVitals` |
+| `GET` | `/patient/{id}/vitals` | `useGetPatientByIdVitals` |
+| `POST` | `/patient/{id}/vitals` | `usePostPatientByIdVitals` |
+| `DELETE` | `/patient/{id}/vitals` | `useDeletePatientByIdVitals` |
+| `GET` | `/pet/{petId}` | `useGetPetByPetId` |
 
 ## Requirements
 

@@ -24,8 +24,15 @@ describe("buildHookName", () => {
   it("builds README example names for GET and POST", () => {
     const segments = mapRouteToTree("/patient/{id}/vitals").segments;
 
-    expect(buildHookName("get", segments)).toBe("useGetPatientIdVitals");
-    expect(buildHookName("post", segments)).toBe("usePostPatientIdVitals");
+    expect(buildHookName("get", segments)).toBe("useGetPatientByIdVitals");
+    expect(buildHookName("post", segments)).toBe("usePostPatientByIdVitals");
+  });
+
+  it("prefixes path params with By", () => {
+    const segments = mapRouteToTree("/pet/{petId}").segments;
+
+    expect(buildHookName("get", segments)).toBe("useGetPetByPetId");
+    expect(buildHookName("post", segments)).toBe("usePostPetByPetId");
   });
 
   it("prefixes all common HTTP verbs correctly", () => {
@@ -41,14 +48,16 @@ describe("buildHookName", () => {
   it("supports multiple path parameters", () => {
     const segments = mapRouteToTree("/users/{userId}/posts/{postId}").segments;
 
-    expect(buildHookName("get", segments)).toBe("useGetUsersUserIdPostsPostId");
+    expect(buildHookName("get", segments)).toBe(
+      "useGetUsersByUserIdPostsByPostId",
+    );
   });
 });
 
 describe("buildHookFileName", () => {
   it("returns a TypeScript file name", () => {
-    expect(buildHookFileName("useGetPatientIdVitals")).toBe(
-      "useGetPatientIdVitals.ts",
+    expect(buildHookFileName("useGetPatientByIdVitals")).toBe(
+      "useGetPatientByIdVitals.ts",
     );
   });
 });
@@ -62,8 +71,8 @@ describe("buildOperationHookName", () => {
     };
 
     expect(buildOperationHookName(operation)).toEqual({
-      hookName: "useGetPatientIdVitals",
-      fileName: "useGetPatientIdVitals.ts",
+      hookName: "useGetPatientByIdVitals",
+      fileName: "useGetPatientByIdVitals.ts",
       method: "get",
       path: "/patient/{id}/vitals",
     });
@@ -87,7 +96,7 @@ describe("detectHookNameCollisions", () => {
     ];
 
     expect(() => buildOperationHookNames(operations)).toThrow(
-      /Hook name collision detected: "useGetPatientIdVitals"/,
+      /Hook name collision detected: "useGetPatientByIdVitals"/,
     );
   });
 
@@ -106,8 +115,8 @@ describe("detectHookNameCollisions", () => {
     ]);
 
     expect(hookNames.map((entry) => entry.hookName)).toEqual([
-      "useGetPatientIdVitals",
-      "usePostPatientIdVitals",
+      "useGetPatientByIdVitals",
+      "usePostPatientByIdVitals",
     ]);
 
     expect(() => detectHookNameCollisions(hookNames)).not.toThrow();

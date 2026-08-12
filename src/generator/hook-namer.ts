@@ -6,8 +6,8 @@ import type { RouteSegment } from "./types.js";
  * Naming rules for generated TanStack Query hooks:
  * - Hook names follow `use{Method}{PathSegments}`.
  * - HTTP methods are PascalCase (`get` → `Get`).
- * - Each route segment contributes a PascalCase part from its OpenAPI name (`id` → `Id`).
- * - Path params and static segments use the same segment naming rules.
+ * - Static segments contribute PascalCase parts (`patient` → `Patient`).
+ * - Path params contribute `By{Param}` (`{petId}` → `ByPetId`).
  */
 export interface HookNameResult {
   hookName: string;
@@ -31,11 +31,19 @@ function methodToPascalCase(method: HttpMethod): string {
   return toPascalCase(method);
 }
 
+function segmentNameForHook(segment: RouteSegment): string {
+  if (segment.kind === "param") {
+    return `By${toPascalCase(segment.name)}`;
+  }
+
+  return toPascalCase(segment.name);
+}
+
 export function buildHookName(
   method: HttpMethod,
   segments: RouteSegment[],
 ): string {
-  const pathPart = segments.map((segment) => toPascalCase(segment.name)).join("");
+  const pathPart = segments.map(segmentNameForHook).join("");
   return `use${methodToPascalCase(method)}${pathPart}`;
 }
 

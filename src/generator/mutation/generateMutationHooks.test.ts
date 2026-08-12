@@ -26,13 +26,13 @@ describe("generateMutationHooks", () => {
     });
 
     expect(files.map((file) => file.relativePath)).toEqual([
-      "patient/:id/vitals/usePostPatientIdVitals.ts",
+      "patient/:id/vitals/usePostPatientByIdVitals.ts",
     ]);
 
     const hookFile = files[0]?.content ?? "";
 
     expect(hookFile).toContain("useMutation");
-    expect(hookFile).toContain("usePostPatientIdVitalsVariables");
+    expect(hookFile).toContain("usePostPatientByIdVitalsVariables");
     expect(hookFile).toContain("body: VitalsInput");
     expect(hookFile).toContain("apiClient.post<Vitals>");
   });

@@ -36,11 +36,11 @@ describe("generateGetHooks", () => {
     expect(files.map((file) => file.relativePath)).toEqual([
       "_client.ts",
       "_types.ts",
-      "patient/:id/vitals/useGetPatientIdVitals.ts",
+      "patient/:id/vitals/useGetPatientByIdVitals.ts",
     ]);
 
     const hookFile = files.find(
-      (file) => file.relativePath === "patient/:id/vitals/useGetPatientIdVitals.ts",
+      (file) => file.relativePath === "patient/:id/vitals/useGetPatientByIdVitals.ts",
     );
     const clientFile = files.find((file) => file.relativePath === "_client.ts");
     const typesFile = files.find((file) => file.relativePath === "_types.ts");
@@ -61,12 +61,12 @@ describe("generateGetHooks", () => {
       import { apiClient } from "../../../_client.js";
       import type { Vitals } from "../../../_types.js";
 
-      export interface useGetPatientIdVitalsPathParams {
+      export interface useGetPatientByIdVitalsPathParams {
         id: string;
       }
 
-      export function useGetPatientIdVitals(
-        pathParams: useGetPatientIdVitalsPathParams,
+      export function useGetPatientByIdVitals(
+        pathParams: useGetPatientByIdVitalsPathParams,
         options?: Omit<UseQueryOptions<Vitals, Error>, "queryKey" | "queryFn">,
       ) {
         return useQuery({

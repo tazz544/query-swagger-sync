@@ -53,13 +53,13 @@ describe("runSync", () => {
     );
     expect(
       readFileSync(
-        path.join(outputPath, "patient/:id/vitals/useGetPatientIdVitals.ts"),
+        path.join(outputPath, "patient/:id/vitals/useGetPatientByIdVitals.ts"),
         "utf8",
       ),
     ).toContain("useQuery");
     expect(
       readFileSync(
-        path.join(outputPath, "patient/:id/vitals/usePostPatientIdVitals.ts"),
+        path.join(outputPath, "patient/:id/vitals/usePostPatientByIdVitals.ts"),
         "utf8",
       ),
     ).toContain("useMutation");
