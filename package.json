@@ -1,0 +1,59 @@
+{
+  "name": "query-swagger-sync",
+  "version": "1.0.0",
+  "description": "Generate TanStack Query hooks from OpenAPI",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "query-swagger-sync": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "prompterium": "prompterium sync ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tazz544/query-swagger-sync.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tazz544/query-swagger-sync/issues"
+  },
+  "homepage": "https://github.com/tazz544/query-swagger-sync#readme",
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "axios": "^1.0.0",
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "prompterium": "^0.1.4",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.14"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@apidevtools/swagger-parser": "^12.1.0"
+  }
+}

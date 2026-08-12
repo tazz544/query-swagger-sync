@@ -1,0 +1,91 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Patient API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/patient/{id}/vitals": {
+      "get": {
+        "operationId": "getPatientVitals",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patient vitals",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vitals"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPatientVitals",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VitalsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created vitals record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vitals"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Vitals": {
+        "type": "object",
+        "properties": {
+          "heartRate": {
+            "type": "number"
+          }
+        }
+      },
+      "VitalsInput": {
+        "type": "object",
+        "properties": {
+          "heartRate": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

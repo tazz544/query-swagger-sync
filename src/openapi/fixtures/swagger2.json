@@ -1,0 +1,75 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Patient API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/patient/{id}/vitals": {
+      "get": {
+        "operationId": "getPatientVitals",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patient vitals",
+            "schema": {
+              "$ref": "#/definitions/Vitals"
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPatientVitals",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/VitalsInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created vitals record",
+            "schema": {
+              "$ref": "#/definitions/Vitals"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Vitals": {
+      "type": "object",
+      "properties": {
+        "heartRate": {
+          "type": "number"
+        }
+      }
+    },
+    "VitalsInput": {
+      "type": "object",
+      "properties": {
+        "heartRate": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}
